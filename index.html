@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深井云饭堂｜社区版</title>
+<style>
+:root{
+--bg:#f6f2ea;--card:#fffdf8;--ink:#191919;--muted:#6f6b65;--line:#ddd6ca;
+--accent:#8c5a3c;--green:#70884d;--soft:#f1ebe1;--dark:#1f1f1f;--warn:#bc6b43;--blue:#5d7484;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:
+radial-gradient(circle at 20% 0%,rgba(140,90,60,.10),transparent 28%),
+radial-gradient(circle at 100% 10%,rgba(112,136,77,.12),transparent 24%),var(--bg);
+color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:122px}
+.top{position:sticky;top:0;z-index:10;background:rgba(246,242,234,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(221,214,202,.9);padding:12px 16px calc(10px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:40px;height:40px;border-radius:50%;border:1.4px solid var(--ink);display:grid;place-items:center;background:var(--card);position:relative}
+.logo:before,.logo:after{content:"";position:absolute;border:1.2px solid var(--ink);border-radius:50%}
+.logo:before{width:24px;height:13px;transform:rotate(-18deg)}.logo:after{width:8px;height:24px;border-radius:10px;transform:rotate(24deg)}
+.ttl b{display:block;font-size:18px;line-height:1.1}.ttl span{display:block;font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.08em}
+.mini{border:1px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800}
+.wrap{padding:16px}.screen{display:none}.screen.active{display:block}
+.hero{background:linear-gradient(135deg,rgba(140,90,60,.12),rgba(112,136,77,.07)),var(--card);border:1px solid var(--line);border-radius:28px;padding:0;box-shadow:0 10px 26px rgba(0,0,0,.05);position:relative;overflow:hidden}
+.hero-img{height:235px;background-image:linear-gradient(to bottom,rgba(0,0,0,.12),rgba(0,0,0,.58)),url("assets/embedded_01.jpg");background-size:cover;background-position:center;border-radius:28px 28px 22px 22px;position:relative;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.k{display:inline-block;font-size:11px;letter-spacing:.14em;color:#ffe5c4;font-weight:900;margin-bottom:8px;border-bottom:1px solid #ffe5c4;padding-bottom:4px;position:relative;z-index:1;width:max-content}
+.hero h1{margin:0;font-size:31px;line-height:1.08;text-shadow:0 2px 8px rgba(0,0,0,.28)}.hero h1 span{color:#ffdb9e}
+.hero p{margin:9px 0 0;color:#fff5e9;font-size:13px;line-height:1.65;text-shadow:0 1px 4px rgba(0,0,0,.30)}
+.hero-body{padding:14px 16px 16px}
+.actions{display:flex;gap:10px;overflow:auto;padding-bottom:2px}
+.btn{border:1.3px solid var(--ink);border-radius:999px;padding:11px 15px;font-size:13px;font-weight:900;white-space:nowrap;background:var(--ink);color:#fff}
+.btn.alt{background:#fffdf8;color:var(--ink)}.btn.green{background:var(--green);border-color:var(--green)}.btn.blue{background:var(--blue);border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 6px 16px rgba(0,0,0,.03)}.stat b{display:block;font-size:20px;color:var(--accent);margin-bottom:4px}.stat span{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+.sec{margin-top:16px;background:rgba(255,253,248,.92);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 10px 24px rgba(0,0,0,.045)}.hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:14px}.hd h2{margin:0;font-size:18px}.hd p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.tag{flex:none;background:#f7f2e8;color:var(--accent);border:1px solid #eadcc9;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800}
+.listx{display:flex;gap:10px;overflow:auto;padding-bottom:2px}.cardx{min-width:170px;background:#fbf8f1;border:1px solid var(--line);border-radius:18px;padding:14px}.cardx strong{display:block;font-size:15px;margin-bottom:8px}.cardx p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}.cardx .n{display:block;margin-top:10px;font-size:24px;font-weight:900;color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op{background:#fffdf8;border:1.2px solid var(--ink);border-radius:18px;padding:14px;min-height:92px;position:relative;cursor:pointer}.op:after{content:"→";position:absolute;right:12px;bottom:10px;color:var(--accent);font-weight:900}.op b{display:block;font-size:14px;margin-bottom:6px}.op span{display:block;font-size:12px;color:var(--muted);line-height:1.55;padding-right:18px}
+.item{background:#fbf8f1;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}.item:last-child{margin-bottom:0}.item h3{margin:0 0 6px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}.pill{display:inline-block;background:#f2ece0;border:1px solid var(--line);padding:5px 8px;border-radius:999px;font-size:11px;color:var(--accent);font-weight:800}.sm{border:1px solid var(--ink);background:#fffdf8;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900;white-space:nowrap}
+.food{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:stretch}.foodpic{height:96px;border-radius:16px;background-size:cover;background-position:center;overflow:hidden;position:relative;border:1px solid rgba(0,0,0,.08)}.foodpic:after{content:attr(data-label);position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.54);color:#fff;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800}.pic-soup{background-image:url("assets/embedded_01.jpg")}.pic-green{background:radial-gradient(circle at 30% 30%,#e9f2b8 0 16%,transparent 17%),radial-gradient(circle at 62% 40%,#7c9a4a 0 18%,transparent 19%),radial-gradient(circle at 46% 68%,#395c30 0 22%,transparent 23%),linear-gradient(135deg,#efdda3,#6c8547)}.pic-rice{background:radial-gradient(circle at 52% 45%,#fff4cc 0 28%,transparent 29%),radial-gradient(circle at 33% 54%,#7b924a 0 17%,transparent 18%),radial-gradient(circle at 68% 62%,#b65b37 0 12%,transparent 13%),linear-gradient(135deg,#d8b06f,#fff1c7)}.pic-box{background:radial-gradient(circle at 25% 38%,#c55a32 0 16%,transparent 17%),radial-gradient(circle at 63% 42%,#e9d19e 0 22%,transparent 23%),radial-gradient(circle at 50% 70%,#6f8a4f 0 18%,transparent 19%),linear-gradient(135deg,#f8ecd9,#b98651)}
+.timeline{position:relative;padding-left:18px}.timeline:before{content:"";position:absolute;left:4px;top:4px;bottom:4px;border-left:1.6px dashed var(--accent)}.ti{margin:0 0 14px}.ti:last-child{margin-bottom:0}.ti b{display:block;color:var(--accent);font-size:13px;margin-bottom:4px}.ti span{display:block;font-size:12px;color:#4d4944;line-height:1.6}
+.box{background:#fbf8f1;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}.box h3{margin:0 0 10px;font-size:14px}.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.5}.ln:last-child{border-bottom:0}.ln strong{color:var(--green)}
+.trace{background:linear-gradient(135deg,rgba(112,136,77,.10),transparent 42%),#fbf8f1;border:1.2px solid var(--ink);border-radius:20px;padding:14px;margin-bottom:12px}.field{height:120px;border:1px solid var(--line);border-radius:16px;background:#eee7db;position:relative;overflow:hidden;margin-bottom:12px}.fl{position:absolute;left:-20px;right:-20px;height:1px;background:rgba(25,25,25,.35);transform:rotate(-11deg)}.fl:nth-child(1){top:26px}.fl:nth-child(2){top:50px}.fl:nth-child(3){top:74px}.fl:nth-child(4){top:98px}.fd{position:absolute;left:58%;top:44%;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid #fffdf8;box-shadow:0 0 0 1px var(--ink)}
+.traceitem{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.traceitem:last-child{margin-bottom:0}.traceitem small{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.traceitem b{display:block;font-size:14px;margin-bottom:3px}.traceitem span{display:block;font-size:12px;color:#4d4944;line-height:1.6}
+.farmer{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start}.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#fff4cf,#8c5a3c);display:grid;place-items:center;color:#fff;font-weight:900;border:1px solid rgba(0,0,0,.08)}.goods{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chatbox{height:240px;overflow:auto;background:#f8f3ea;border:1px solid var(--line);border-radius:18px;padding:12px}.bubble{max-width:82%;padding:10px 12px;border-radius:16px;margin-bottom:10px;background:#fff;border:1px solid var(--line);font-size:12px;line-height:1.6}.bubble.me{margin-left:auto;background:#1f1f1f;color:white;border-color:#1f1f1f}.inputrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}input[type=text],textarea{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:11px 12px;font-size:13px;outline:none}textarea{resize:vertical;min-height:84px;line-height:1.6}.upload{border:1px dashed var(--accent);border-radius:18px;padding:12px;background:#fbf8f1;margin-top:10px}.upload input{font-size:12px;max-width:100%}.preview{display:none;width:100%;height:140px;object-fit:cover;border-radius:14px;margin-top:10px;border:1px solid var(--line)}.feed{display:grid;gap:10px;margin-top:12px}.post{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:12px}.post img{width:100%;max-height:170px;object-fit:cover;border-radius:14px;margin-top:10px}.post b{font-size:13px}.post p{margin:6px 0 0;font-size:12px;color:#4d4944;line-height:1.6}.quote{margin-top:16px;background:var(--dark);color:#fff;border-radius:22px;padding:18px}.quote b{display:block;font-size:18px;line-height:1.4;margin-bottom:8px}.quote span{display:block;font-size:12px;color:#ddd;line-height:1.75}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(246,242,234,.98),rgba(246,242,234,.86));backdrop-filter:blur(14px);border-top:1px solid rgba(221,214,202,.95)}.barin{display:flex;justify-content:space-between;gap:10px;align-items:center;background:rgba(31,31,31,.96);color:#fff;border-radius:999px;padding:10px 10px 10px 14px;box-shadow:0 12px 24px rgba(0,0,0,.18)}.barin .txt{font-size:12px;line-height:1.5}.barin .txt b{display:block;font-size:13px;margin-bottom:2px}.pri{border:0;border-radius:999px;padding:12px 16px;background:#fffdf8;color:#111;font-size:13px;font-weight:900;white-space:nowrap}.nav{display:flex;justify-content:space-around;margin-top:12px;font-size:11px;color:var(--muted)}.nav button{border:0;background:transparent;color:inherit;font:inherit;padding:0}.nav .on{color:var(--accent);font-weight:900}
+.drawerbg{position:fixed;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.2s;z-index:30}.drawer{position:fixed;left:50%;transform:translateX(-50%) translateY(100%);bottom:0;width:min(430px,100%);max-height:78vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:16px 16px calc(20px + env(safe-area-inset-bottom));z-index:31;transition:.25s;box-shadow:0 -10px 28px rgba(0,0,0,.18)}.drawerbg.show{opacity:1;pointer-events:auto}.drawer.show{transform:translateX(-50%) translateY(0)}.handle{width:48px;height:5px;border-radius:999px;background:#d4ccc1;margin:0 auto 12px}.drawer h3{margin:0 0 8px;font-size:18px}.drawer p{margin:0;color:#4d4944;font-size:13px;line-height:1.8}.drawer .ctas{display:flex;gap:10px;margin-top:16px}.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(16px);top:18px;background:#111;color:#fff;padding:10px 14px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;z-index:40;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:370px){.hero-img{height:220px}.hero h1{font-size:28px}.food{grid-template-columns:86px 1fr}.foodpic{height:86px}}
+
+/* ===== confirmed upgrade: carousel + rich menu + fishers + cart ===== */
+.app{padding-bottom:244px}
+.hero{padding:0;overflow:hidden;background:#fffdf8}
+.hero-carousel{position:relative;overflow:hidden;border-radius:28px}
+.hero-track{display:flex;transition:transform .35s ease}
+.hero-slide{min-width:100%;height:340px;position:relative;overflow:hidden;background:#111}
+.hero-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 48%,rgba(0,0,0,.04));color:#fff}
+.hero-overlay .k{color:#fff;border-bottom-color:rgba(255,255,255,.75);margin-bottom:8px}
+.hero-overlay h1{margin:0 0 8px;font-size:30px;line-height:1.12;color:#fff}
+.hero-overlay h1 span{color:#ffe2ad}
+.hero-overlay p{margin:0 0 12px;color:rgba(255,255,255,.92);font-size:13px;line-height:1.7;max-width:94%}
+.hero-overlay .actions{margin-top:0}
+.hero-navbtn{position:absolute;top:50%;transform:translateY(-50%);border:0;width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.86);color:#111;font-size:18px;font-weight:900;z-index:2}
+.hero-navbtn.prev{left:10px}.hero-navbtn.next{right:10px}
+.hero-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2}
+.hero-dots button{width:8px;height:8px;border:0;border-radius:999px;background:rgba(255,255,255,.5);padding:0}
+.hero-dots button.on{background:#fff;width:22px}
+.event-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.event-mini{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fbf8f1}
+.event-mini img{display:block;width:100%;height:102px;object-fit:cover}
+.event-mini .cap{padding:10px 12px}
+.event-mini .cap b{display:block;font-size:14px;margin-bottom:4px}
+.event-mini .cap p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.event-mini .cap .sm{margin-top:9px}
+.dish-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.dish-card{background:#fbf8f1;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.03)}
+.dish-photo{width:100%;height:185px;display:block;object-fit:cover;background:#eee}
+.dish-body{padding:14px}
+.dish-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px}
+.dish-top h3{margin:0;font-size:16px;line-height:1.3}
+.dish-body p{margin:0;color:var(--muted);font-size:12px;line-height:1.72}
+.dish-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.dish-tags span{display:inline-block;background:#f7f1e6;border:1px solid var(--line);padding:5px 8px;border-radius:999px;font-size:11px;color:var(--accent);font-weight:800}
+.dish-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.section-subtitle{font-size:13px;color:var(--muted);margin:4px 0 14px;line-height:1.7}
+.cartdock{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(430px,100%);padding:0 16px;z-index:19;pointer-events:none}
+.cartdockin{pointer-events:auto;background:rgba(140,90,60,.97);color:#fff;border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.cartdockin b{display:block;font-size:14px;margin-bottom:2px}
+.cartdockin span{font-size:12px;color:rgba(255,255,255,.88)}
+.cartdockin .pri{padding:10px 14px;font-size:12px}
+.cartbg{position:fixed;inset:0;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s;z-index:32}
+.cartpanel{position:fixed;left:50%;transform:translateX(-50%) translateY(100%);bottom:0;width:min(430px,100%);background:var(--card);border-radius:24px 24px 0 0;border:1px solid var(--line);padding:16px 16px calc(26px + env(safe-area-inset-bottom));z-index:33;transition:.26s;box-shadow:0 -10px 28px rgba(0,0,0,.18);max-height:78vh;overflow:auto}
+.cartbg.show{opacity:1;pointer-events:auto}.cartpanel.show{transform:translateX(-50%) translateY(0)}
+.cartlist .cartitem{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartlist .cartitem:last-child{border-bottom:0}
+.cartitem .name{font-size:14px;font-weight:800;margin-bottom:4px}
+.cartitem .meta{font-size:12px;color:var(--muted)}
+.qtybox{display:flex;align-items:center;gap:8px}
+.qtybox button{width:28px;height:28px;border-radius:999px;border:1px solid var(--ink);background:#fffdf8;font-weight:900}
+.qtynum{min-width:16px;text-align:center;font-size:13px;font-weight:800}
+.sumline{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
+.sumline.total{font-size:16px;font-weight:900;margin-top:4px}
+.select,.settle-note{width:100%;border:1px solid var(--line);background:#fbf8f1;border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink)}
+.settle-note{margin-top:10px;font-size:12px;line-height:1.65;color:var(--muted)}
+.cart-empty{color:var(--muted);font-size:13px;line-height:1.7;background:#fbf8f1;border:1px dashed var(--line);border-radius:16px;padding:14px}
+.farmer-group-title{margin:0 0 10px;font-size:14px;color:var(--accent)}
+@media (min-width:390px){.dish-grid{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+<div class="brand"><div class="logo"></div><div class="ttl"><b>深井云饭堂</b><span>FIELD · BOAT · CANTEEN</span></div></div>
+<button class="mini" onclick="openEnterprise()">企业入口</button>
+</div>
+
+<div class="wrap">
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-carousel">
+      <button class="hero-navbtn prev" onclick="moveHero(-1)">‹</button>
+      <div id="heroTrack" class="hero-track">
+        <div class="hero-slide"><img src="assets/hero_soup.jpg" alt="霸王别鸡老火例汤头图"><div class="hero-overlay"><span class="k">今日爆款 / 深井特色菜</span><h1><span>霸王别鸡</span><br>老火例汤刚起锅。</h1><p>霸王花慢炖走地鸡，花香入汤，鸡味更鲜。可到店、码头自提、琶洲配送，也可选择低空运输试点。</p><div class="actions"><button class="btn" onclick="goOrder()">立即订餐</button><button class="btn alt" onclick="goBoat()">看船班</button><button class="btn alt" onclick="goCommunity()">进村聊天室</button><button class="btn green" onclick="goFarmers()">找农户买菜</button></div></div></div>
+        <div class="hero-slide"><img src="assets/hero_night.jpg" alt="霸王花暗夜寻花活动宣传图"><div class="hero-overlay"><span class="k">夜间活动 / 本周精选</span><h1><span>霸王花暗夜寻花</span><br>跟着灯光入田寻花。</h1><p>夜幕下沿花架小径慢行，观察霸王花夜间开花状态，适合团建、夜游和轻导览活动。</p><div class="actions"><button class="btn" onclick="join('霸王花暗夜寻花活动')">立即报名</button><button class="btn alt" onclick="detail('霸王花暗夜寻花活动','集合时间 19:30，含夜间导览、寻花观察与返程提醒。建议穿轻便长裤，现场提供小夜灯。','知道了','closeDrawer()')">看详情</button></div></div></div>
+        <div class="hero-slide"><img src="assets/hero_lychee.jpg" alt="好深活荔枝园导览活动宣传图"><div class="hero-overlay"><span class="k">果园导览 / 本周精选</span><h1><span>好深活荔枝园导览</span><br>边走边摘边认识果园。</h1><p>跟着导览员走进荔枝园，认识品种、采摘路径与果园管理，也可获得“自采深券”用于结账抵扣。</p><div class="actions"><button class="btn" onclick="join('好深活荔枝园导览活动')">立即报名</button><button class="btn alt" onclick="detail('好深活荔枝园导览活动','上午 10:00 开始，含果园讲解、轻采摘体验和深券获取说明。适合家庭、朋友和团体参加。','知道了','closeDrawer()')">看详情</button></div></div></div>
+      </div>
+      <div class="hero-dots"><button class="on" onclick="setHero(0)"></button><button onclick="setHero(1)"></button><button onclick="setHero(2)"></button></div>
+      <button class="hero-navbtn next" onclick="moveHero(1)">›</button>
+    </div>
+  </div>
+
+  <div class="stats"><div class="stat"><b>126</b><span>今日可预约份数</span></div><div class="stat"><b>11:20</b><span>适航起始时间</span></div><div class="stat"><b>低空</b><span>试点配送开放</span></div></div>
+
+  <div class="sec"><div class="hd"><div><h2>01 今日田里有什么</h2><p>菜单与田间状态同步更新。</p></div><div class="tag">田间更新</div></div><div class="listx"><div class="cardx"><strong>今日采收</strong><p>霸王花、丝瓜、番薯叶、紫苏、荔枝。</p><span class="n">5</span></div><div class="cardx"><strong>今日菜单</strong><p>霸王别鸡、花汤、深井菜饭、蒸鱼、肠粉、甜品等。</p><span class="n">12</span></div><div class="cardx"><strong>低空试点</strong><p>琶洲端紧急配送，保温箱直达。</p><span class="n">18</span></div><div class="cardx"><strong>农渔户上架</strong><p>果布、Bonne Fortune、Ci.Ting、豹猫鱼档等。</p><span class="n">10</span></div></div></div>
+
+  <div class="sec"><div class="hd"><div><h2>02 精选活动</h2><p>首页可翻面的活动头图，同时在这里快速报名。</p></div><div class="tag">活动入口</div></div><div class="event-mini-grid"><div class="event-mini"><img src="assets/hero_night.jpg" alt="霸王花暗夜寻花活动"><div class="cap"><b>霸王花暗夜寻花</b><p>夜间看花、慢行导览、灯光寻花体验。</p><button class="sm" onclick="join('霸王花暗夜寻花活动')">报名</button></div></div><div class="event-mini"><img src="assets/hero_lychee.jpg" alt="好深活荔枝园导览活动"><div class="cap"><b>好深活荔枝园导览</b><p>跟着果园导览员认识品种、动线与采摘方式。</p><button class="sm" onclick="join('好深活荔枝园导览活动')">报名</button></div></div></div></div>
+
+  <div class="sec"><div class="hd"><div><h2>03 选择方式</h2><p>不同入口，对应不同空间路径。</p></div></div><div class="grid2"><div class="op" onclick="detail('到店就餐','适合中午到村里短暂停留。系统会提示推荐船班、步行路线与返程时间。','去订餐','goOrder()')"><b>到店就餐</b><span>村内堂食，适合午间短停留。</span></div><div class="op" onclick="detail('码头自提','新洲码头取餐，压缩停留时间，适合午休往返。','看自提','goOrder()')"><b>码头自提</b><span>在码头窗口取餐，快速返程。</span></div><div class="op" onclick="detail('琶洲配送','面向办公楼、展馆与会议场景，支持准点配送与拼单。','去下单','goOrder()')"><b>琶洲配送</b><span>配送到办公楼、会展和会议现场。</span></div><div class="op" onclick="detail('低空运输','低空保温箱试点：适用于试点订单，系统会根据天气、重量与时段判断是否可用。','去看看','goOrder()')"><b>低空运输</b><span>适合试点快速配送与展示性运营。</span></div><div class="op" onclick="goCommunity()"><b>村民聊天室</b><span>问菜、问船班、问活动，也能上传生态朋友圈。</span></div><div class="op" onclick="goFarmers()"><b>找农户买菜</b><span>从田里与对岸渔户的线上摊位直接加购。</span></div></div></div>
+
+  <div class="sec"><div class="hd"><div><h2>04 农事溯源</h2><p>每份餐都可对应到田块、农户与采收时间。</p></div><div class="tag">可直达</div></div><div class="trace"><div class="field"><div class="fl"></div><div class="fl"></div><div class="fl"></div><div class="fl"></div><div class="fd"></div></div><b>深井西侧田块 A-03</b><p style="margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.7">今日霸王花来自村民共管田，上午采收，中午入汤；下午开放 12 个采摘体验名额。</p></div><div class="traceitem"><small>哪位农户</small><b>陈姨与深井共管小组</b><span>负责今日霸王花与配菜采收。</span><div class="row"><span class="pill">07:10 采收完成</span><button class="sm" onclick="traceFood('霸王别鸡')">食材溯源</button></div></div></div>
+</section>
+
+
+
+<section id="order" class="screen">
+  <div class="sec" style="margin-top:0"><div class="hd"><div><h2>订餐</h2><p>原有订餐入口保留，并丰富为时令菜、例汤、点心与甜品。</p></div><div class="tag">时令上新</div></div><div class="section-subtitle">每道菜都有写实图片、预约入口与食材溯源接口；下方购物车会自动计算价格。</div><div class="dish-grid"><div class="dish-card"><img class="dish-photo" src="assets/霸王别鸡.jpg" alt="霸王别鸡"><div class="dish-body"><div class="dish-top"><h3>霸王别鸡</h3><span class="pill">￥38 / 份</span></div><p>霸王花慢炖走地鸡，老火例汤头牌。花香入汤，鸡味更鲜，适合午间堂食与外送。</p><div class="dish-tags"><span>时令主菜</span><span>老火靓汤</span><span>今日爆款</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('霸王别鸡')">食材溯源</button><button class="sm" onclick="book('霸王别鸡')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/霸王花清炖汤.jpg" alt="霸王花清炖汤"><div class="dish-body"><div class="dish-top"><h3>霸王花清炖汤</h3><span class="pill">￥16 / 盅</span></div><p>清润型单人例汤，适合加购。采用霸王花、鸡件、红枣与桂圆小火慢炖，口味更轻。</p><div class="dish-tags"><span>时令例汤</span><span>清润口味</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('霸王花清炖汤')">食材溯源</button><button class="sm" onclick="book('霸王花清炖汤')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/深井田园三拼.jpg" alt="深井田园三拼"><div class="dish-body"><div class="dish-top"><h3>深井田园三拼</h3><span class="pill">￥22 / 份</span></div><p>由番薯叶、丝瓜、紫苏三味时令蔬菜组成，突出村里当天采收的新鲜口感。</p><div class="dish-tags"><span>时令蔬菜</span><span>清爽搭配</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('深井田园三拼')">食材溯源</button><button class="sm" onclick="book('深井田园三拼')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/深井菜饭.jpg" alt="深井菜饭"><div class="dish-body"><div class="dish-top"><h3>深井菜饭</h3><span class="pill">￥20 / 份</span></div><p>米饭拌入当季青菜与香草，热腾腾上桌，适合搭配例汤与小菜作为基础套餐。</p><div class="dish-tags"><span>主食</span><span>村味家常</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('深井菜饭')">食材溯源</button><button class="sm" onclick="book('深井菜饭')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/紫苏清蒸鱼.jpg" alt="紫苏清蒸鱼"><div class="dish-body"><div class="dish-top"><h3>紫苏清蒸鱼</h3><span class="pill">￥42 / 份</span></div><p>时令鲜鱼搭配紫苏、姜丝与轻酱汁清蒸，口味鲜润，适合作为精品午餐主菜。</p><div class="dish-tags"><span>时令鱼鲜</span><span>清蒸</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('紫苏清蒸鱼')">食材溯源</button><button class="sm" onclick="book('紫苏清蒸鱼')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/豆豉蒸排骨.jpg" alt="豆豉蒸排骨"><div class="dish-body"><div class="dish-top"><h3>豆豉蒸排骨</h3><span class="pill">￥28 / 份</span></div><p>豉香浓郁、热气腾腾的经典蒸菜，适合搭配菜饭或肠粉。</p><div class="dish-tags"><span>蒸菜</span><span>点心档口</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('豆豉蒸排骨')">食材溯源</button><button class="sm" onclick="book('豆豉蒸排骨')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/丝瓜蒸肉饼.jpg" alt="丝瓜蒸肉饼"><div class="dish-body"><div class="dish-top"><h3>丝瓜蒸肉饼</h3><span class="pill">￥26 / 份</span></div><p>嫩丝瓜搭配家常蒸肉饼，汤汁清甜，是很有烟火气的家常菜式。</p><div class="dish-tags"><span>家常热菜</span><span>丝瓜时令</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('丝瓜蒸肉饼')">食材溯源</button><button class="sm" onclick="book('丝瓜蒸肉饼')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/蒸笼菜肉包.jpg" alt="蒸笼菜肉包"><div class="dish-body"><div class="dish-top"><h3>蒸笼菜肉包</h3><span class="pill">￥12 / 笼</span></div><p>松软蒸包搭配时令菜和肉馅，适合作为早餐、下午点心或团建茶歇。</p><div class="dish-tags"><span>点心</span><span>蒸笼现做</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('蒸笼菜肉包')">食材溯源</button><button class="sm" onclick="book('蒸笼菜肉包')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/鲜虾肠粉.jpg" alt="鲜虾肠粉"><div class="dish-body"><div class="dish-top"><h3>鲜虾肠粉</h3><span class="pill">￥18 / 份</span></div><p>滑嫩肠粉包裹鲜虾，浇上轻酱汁，是很受欢迎的午间点心。</p><div class="dish-tags"><span>点心</span><span>现蒸</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('鲜虾肠粉')">食材溯源</button><button class="sm" onclick="book('鲜虾肠粉')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/桂花荔枝冻.jpg" alt="桂花荔枝冻"><div class="dish-body"><div class="dish-top"><h3>桂花荔枝冻</h3><span class="pill">￥14 / 份</span></div><p>清透果冻甜点，带荔枝清甜与桂花香气，适合作为饭后时令甜品。</p><div class="dish-tags"><span>甜品</span><span>时令荔枝</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('桂花荔枝冻')">食材溯源</button><button class="sm" onclick="book('桂花荔枝冻')">加入购物车</button></div></div></div><div class="dish-card"><img class="dish-photo" src="assets/凉拌时蔬.jpg" alt="凉拌时蔬"><div class="dish-body"><div class="dish-top"><h3>凉拌时蔬</h3><span class="pill">￥15 / 份</span></div><p>清爽开胃的凉拌时蔬，脆嫩微辣，适合搭配热汤和主食。</p><div class="dish-tags"><span>凉菜</span><span>开胃</span></div><div class="dish-actions"><button class="sm" onclick="traceFood('凉拌时蔬')">食材溯源</button><button class="sm" onclick="book('凉拌时蔬')">加入购物车</button></div></div></div></div></div>
+  <div class="sec"><div class="hd"><div><h2>取餐方式</h2><p>保留原有取餐方式，并继续支持低空运输试点。</p></div></div><div class="grid2"><div class="op" onclick="detail('到店就餐','推荐船班 11:15 出发，村内步行 5 分钟到店。','确认到店','toastMsg(`已选择到店就餐`)')"><b>到店就餐</b><span>推荐午间停留 45-70 分钟。</span></div><div class="op" onclick="detail('码头自提','建议提前 20 分钟下单，到新洲码头窗口取餐。','确认自提','toastMsg(`已选择码头自提`)')"><b>码头自提</b><span>适合午休往返，节奏更快。</span></div><div class="op" onclick="detail('琶洲配送','支持办公楼、展馆与会议现场准点配送。','确认配送','toastMsg(`已选择琶洲配送`)')"><b>琶洲配送</b><span>工作日中午配送频次更高。</span></div><div class="op" onclick="detail('低空运输','适用于试点订单，系统会根据天气、重量与时段判断是否可用。','确认低空运输','toastMsg(`已选择低空运输`)')"><b>低空运输</b><span>适合试点快速配送与展示性运营。</span></div><div class="op" onclick="openEnterprise()"><b>企业团餐</b><span>团队订单、会展工作餐与定制套餐。</span></div><div class="op" onclick="goFarmers()"><b>顺手买菜</b><span>从注册农户和长洲渔户摊位加购。</span></div></div></div>
+</section>
+
+
+<section id="boat" class="screen">
+<div class="sec" style="margin-top:0">
+<div class="hd"><div><h2>船班 / 潮汐 / 低空时段</h2><p>水上交通与低空配送同时纳入调度。</p></div><div class="tag">实时联动</div></div>
+<div class="timeline">
+<div class="ti"><b>11:15 船班建议</b><span>推荐琶洲出发，到店午餐最顺畅。</span></div>
+<div class="ti"><b>12:10 自提高峰</b><span>建议提前 20 分钟下单，取餐更稳妥。</span></div>
+<div class="ti"><b>12:30 低空运输窗口</b><span>保温箱配送试点，优先企业小批量午餐。</span></div>
+<div class="ti"><b>13:40 返程提醒</b><span>建议这个时间前返程，避开下午潮位变化。</span></div>
+</div>
+<div class="box"><h3>潮汐与开放</h3><div class="ln"><span>适航窗口</span><strong>11:20 - 14:00</strong></div><div class="ln"><span>低空窗口</span><strong>12:00 - 13:20</strong></div><div class="ln"><span>亲水体验</span><strong style="color:var(--warn)">限流</strong></div></div>
+</div>
+</section>
+
+<section id="community" class="screen">
+<div class="sec" style="margin-top:0">
+<div class="hd"><div><h2>村民线上聊天室</h2><p>可输入文字，模拟村民、农户与来访者的即时交流。</p></div><div class="tag">可输入</div></div>
+<div id="chatbox" class="chatbox">
+<div class="bubble"><b>陈姨：</b>今天霸王花刚晒了一批，下午可以来看。</div>
+<div class="bubble"><b>果布：</b>丝瓜还有 20 斤，订餐可以顺手加购。</div>
+<div class="bubble me">我想问 12:10 码头自提还来得及吗？</div>
+<div class="bubble"><b>云饭堂：</b>可以，建议 11:45 前下单，13:40 前返程。</div>
+</div>
+<div class="inputrow"><input id="chatInput" type="text" placeholder="输入文字：问菜、问船班、问活动……"><button class="btn" onclick="sendChat()">发送</button></div>
+</div>
+
+<div class="sec">
+<div class="hd"><div><h2>生态朋友圈发布</h2><p>上传田间、土坯墙、菜地、码头或活动照片，形成村庄生态动态。</p></div><div class="tag">可发布</div></div>
+<textarea id="postText" placeholder="写点什么：今天的田埂、土坯墙、菜地变化、刚出锅的汤……"></textarea>
+<div class="upload">
+<input id="postImage" type="file" accept="image/*" onchange="previewImage(event)">
+<img id="preview" class="preview" alt="图片预览">
+</div>
+<div class="row"><span class="pill">发布到生态朋友圈</span><button class="btn green" onclick="publishPost()">发布</button></div>
+<div id="feed" class="feed">
+<div class="post"><b>深井云饭堂</b><p>今日 A-03 田块霸王花采收完成，老火靓汤 11:30 开始供应。</p></div>
+<div class="post"><b>脚踏实地谋发展</b><p>土坯墙边的番薯叶长势很好，下午可少量上架。</p></div>
+</div>
+</div>
+</section>
+
+
+<section id="farmers" class="screen">
+  <div class="sec" style="margin-top:0"><div class="hd"><div><h2>注册农户 / 线上卖菜</h2><p>保留原有农户接口，并新增对岸长洲渔户。</p></div><div class="tag">田里农户</div></div><h3 class="farmer-group-title">深井村本地农户</h3>
+    <div class="item farmer"><div class="avatar">果</div><div><h3>果布</h3><p>主打：霸王花、丝瓜、青瓜。适合餐食加购与企业菜篮。</p><div class="goods"><span class="pill">霸王花 ￥12/扎</span><span class="pill">丝瓜 ￥6/斤</span></div><div class="row"><button class="sm" onclick="farmerShop('果布')">进店买菜</button><button class="sm" onclick="detail('果布 · 农户介绍','果布负责西侧田块部分霸王花与瓜类管理，支持当天采收、当天上架。','加入关注','toastMsg(`已关注果布`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">脚</div><div><h3>脚踏实地谋发展</h3><p>主打：番薯叶、紫苏、土坯墙生态记录。适合农事体验与生态朋友圈内容发布。</p><div class="goods"><span class="pill">番薯叶 ￥5/斤</span><span class="pill">紫苏 ￥4/把</span></div><div class="row"><button class="sm" onclick="farmerShop('脚踏实地谋发展')">进店买菜</button><button class="sm" onclick="detail('脚踏实地谋发展 · 农户介绍','该农户重点展示田埂、土坯、菜地的慢更新，也是生态朋友圈的活跃发布者。','加入关注','toastMsg(`已关注脚踏实地谋发展`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">BF</div><div><h3>Bonne Fortune</h3><p>主打：伴手礼、干花汤包、会展礼盒。适合企业服务和游客带走。</p><div class="goods"><span class="pill">干花汤包 ￥28/盒</span><span class="pill">花茶 ￥18/袋</span></div><div class="row"><button class="sm" onclick="farmerShop('Bonne Fortune')">进店买菜</button><button class="sm" onclick="detail('Bonne Fortune · 农户介绍','Bonne Fortune 负责霸王花干制、汤包组合与伴手礼包装，适合会展和团建场景。','加入关注','toastMsg(`已关注 Bonne Fortune`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">陈</div><div><h3>陈姨与共管小组</h3><p>主打：霸王别鸡食材溯源、田间导览与采摘体验。</p><div class="goods"><span class="pill">采摘名额 12 位</span><span class="pill">走地鸡溯源</span></div><div class="row"><button class="sm" onclick="traceFood('霸王别鸡')">查看溯源</button><button class="sm" onclick="detail('陈姨与共管小组','负责霸王花采收、分拣、导览和部分活动讲解，是深井云饭堂的重要合作农户。','加入关注','toastMsg(`已关注陈姨与共管小组`)')">介绍</button></div></div></div>
+  </div>
+  <div class="sec"><div class="hd"><div><h2>来自对岸长洲的渔户</h2><p>新增长洲渔户接口，可为订餐与加购提供鱼鲜、虾和小海产。</p></div><div class="tag">长洲渔户</div></div>
+    <div class="item farmer"><div class="avatar">Ci</div><div><h3>Ci.Ting</h3><p>主打：当日近岸鱼鲜、虾与小海产，适合订餐系统中的鱼鲜加购。</p><div class="goods"><span class="pill">河鲜拼配 ￥36/份</span><span class="pill">鲜虾 ￥28/份</span></div><div class="row"><button class="sm" onclick="farmerShop('Ci.Ting')">进店买鲜</button><button class="sm" onclick="detail('Ci.Ting · 渔户介绍','来自对岸长洲的渔户，主打早市鱼鲜和小海产，可联动午间配送。','加入关注','toastMsg(`已关注 Ci.Ting`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">豹</div><div><h3>Cavendish 开的豹猫鱼档</h3><p>主打：豹猫鱼档精选鱼鲜，适合蒸鱼、汤料与企业团餐加菜。</p><div class="goods"><span class="pill">豹猫鱼 ￥48/份</span><span class="pill">鱼片 ￥32/份</span></div><div class="row"><button class="sm" onclick="farmerShop('Cavendish开的豹猫鱼档')">进店买鲜</button><button class="sm" onclick="detail('豹猫鱼档 · 渔户介绍','Cavendish 开的豹猫鱼档专注时令鱼鲜，适合与紫苏清蒸鱼等菜式联动。','加入关注','toastMsg(`已关注 豹猫鱼档`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">De</div><div><h3>Devon</h3><p>主打：白贝、蚬类与鲜虾，适合汤底和点心档口配料。</p><div class="goods"><span class="pill">白贝 ￥22/份</span><span class="pill">河虾 ￥26/份</span></div><div class="row"><button class="sm" onclick="farmerShop('Devon')">进店买鲜</button><button class="sm" onclick="detail('Devon · 渔户介绍','Devon 主要供应贝类和虾类，是例汤和肠粉加料的合作渔户。','加入关注','toastMsg(`已关注 Devon`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">ω</div><div><h3>|ω・）</h3><p>主打：轻量海鲜拼盘与小份加购，适合个人下单与游客尝鲜。</p><div class="goods"><span class="pill">海鲜小拼 ￥24/份</span><span class="pill">鲜鱿 ￥20/份</span></div><div class="row"><button class="sm" onclick="farmerShop('|ω・）')">进店买鲜</button><button class="sm" onclick="detail('|ω・） · 渔户介绍','以轻量拼配和小份尝鲜为特色，适合个人和游客随手加购。','加入关注','toastMsg(`已关注 |ω・）`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">Le</div><div><h3>Leo.</h3><p>主打：时令鱼片、鲜虾和海边小食，可和企业团餐组合。</p><div class="goods"><span class="pill">鱼片 ￥30/份</span><span class="pill">鲜虾 ￥28/份</span></div><div class="row"><button class="sm" onclick="farmerShop('Leo.')">进店买鲜</button><button class="sm" onclick="detail('Leo. · 渔户介绍','Leo. 偏向稳定供货，适合团餐与会展工作餐中的加菜选择。','加入关注','toastMsg(`已关注 Leo.`)')">介绍</button></div></div></div>
+    <div class="item farmer"><div class="avatar">橙</div><div><h3>橙子</h3><p>主打：时令鱼鲜与小海产，风格亲切，适合家庭和周末游客购买。</p><div class="goods"><span class="pill">时令鱼 ￥34/份</span><span class="pill">海产拼 ￥26/份</span></div><div class="row"><button class="sm" onclick="farmerShop('橙子')">进店买鲜</button><button class="sm" onclick="detail('橙子 · 渔户介绍','橙子提供适合家庭分享的小份鱼鲜组合，也是周末场景中的热门加购摊位。','加入关注','toastMsg(`已关注 橙子`)')">介绍</button></div></div></div>
+  </div>
+</section>
+
+
+<section id="mine" class="screen">
+<div class="sec" style="margin-top:0">
+<div class="hd"><div><h2>我的</h2><p>预约、发布与关注状态。</p></div></div>
+<div class="item"><h3>当前预约</h3><p id="cartState">你还没有确认预约。可先去订餐或报名活动。</p><div class="row"><span class="pill">今日状态</span><button class="sm" onclick="goOrder()">去订餐</button></div></div>
+<div class="item"><h3>我发布的生态朋友圈</h3><p id="myPostState">暂无发布。可以到“社区”上传图片并发布。</p><div class="row"><span class="pill">生态动态</span><button class="sm" onclick="goCommunity()">去发布</button></div></div>
+</div>
+</section>
+</div>
+
+
+<div class="cartdock" id="cartdock"><div class="cartdockin" onclick="toggleCart(true)"><div><b>购物车 / 结账</b><span id="cartMiniText">0 件商品 · 小计 ￥0</span></div><button class="pri">查看结账</button></div></div>
+<div id="cartbg" class="cartbg" onclick="toggleCart(false)"></div>
+<div id="cartpanel" class="cartpanel">
+  <div class="handle"></div><h3 style="margin:0 0 6px;font-size:18px">购物车</h3><p style="margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.7">这里可以快速查看订餐中的餐品、数量与价格，并在结账时使用“深券”。</p><div id="cartItems" class="cartlist"></div>
+  <div class="sec" style="margin-top:14px;padding:14px"><div class="hd" style="margin-bottom:10px"><div><h2 style="font-size:16px">结账系统</h2><p>可用“深券”抵扣，支持按实际参与方式结算。</p></div></div><select id="couponType" class="select" onchange="renderCart()"><option value="none">不使用深券</option><option value="pick">使用自采深券：参与采摘，减免部分人工（-￥8）</option><option value="kitchen">使用共厨深券：村内厨房协作烹饪，仅按食材费暂估</option></select><div class="settle-note" id="settleNote">深券获取方式：①自己采摘，可省掉一部分人工；②参与村内厨房烹饪，可只付食材钱。共厨模式为暂估金额，最终按实际情况结算。</div><div style="margin-top:10px"><div class="sumline"><span>商品小计</span><strong id="sumSubtotal">￥0</strong></div><div class="sumline"><span>深券抵扣</span><strong id="sumDiscount">-￥0</strong></div><div class="sumline total"><span>应付合计</span><strong id="sumTotal">￥0</strong></div></div><div class="dish-actions"><button class="sm" onclick="clearCart()">清空购物车</button><button class="btn" onclick="checkout()">确认结账</button></div></div>
+</div>
+
+<div class="bar">
+<div class="barin"><div class="txt"><b>今日推荐：霸王别鸡</b>可选低空运输试点</div><button class="pri" onclick="book('霸王别鸡')">立即预约</button></div>
+<div class="nav">
+<button id="nav-home" class="on" onclick="show('home')">首页</button>
+<button id="nav-order" onclick="show('order')">订餐</button>
+<button id="nav-boat" onclick="show('boat')">调度</button>
+<button id="nav-community" onclick="show('community')">社区</button>
+<button id="nav-farmers" onclick="show('farmers')">农户</button>
+</div>
+</div>
+</div>
+
+<div id="drawerbg" class="drawerbg" onclick="closeDrawer()"></div>
+<div id="drawer" class="drawer">
+<div class="handle"></div><h3 id="dtitle">提示</h3><p id="dtext">这里显示详情内容。</p>
+<div class="ctas"><button class="btn alt" onclick="closeDrawer()">关闭</button><button id="dcta" class="btn" onclick="closeDrawer()">确定</button></div>
+</div>
+<div id="toast" class="toast">操作成功</div>
+
+
+<script>
+let current='home',lastAction='你还没有确认预约。可先去订餐或报名活动。',pendingImage='';
+let heroIndex=0, heroTimer=null;
+const menuData = {
+  '霸王别鸡':{price:38, source:'田块 A-03 霸王花｜陈姨共管小组采收｜走地鸡来自村内合作农户｜07:10 采收，10:30 入汤，11:30 出餐。'},
+  '霸王花清炖汤':{price:16, source:'田块 A-03 霸王花｜Bonne Fortune 参与干花分拣｜07:10 采收，09:40 清洗，11:00 入汤。'},
+  '深井田园三拼':{price:22, source:'果布供应丝瓜｜脚踏实地谋发展供应番薯叶与紫苏｜08:20 分拣，10:20 入厨。'},
+  '深井菜饭':{price:20, source:'脚踏实地谋发展供应叶菜｜A-02 田块当日采收｜09:00 清洗，10:50 出餐。'},
+  '紫苏清蒸鱼':{price:42, source:'长洲渔户 Cavendish 豹猫鱼档提供鱼鲜｜脚踏实地谋发展供应紫苏｜11:00 清蒸，11:25 装盘。'},
+  '豆豉蒸排骨':{price:28, source:'村内后厨现调现蒸｜豆豉与香料统一备料｜11:10 出品。'},
+  '丝瓜蒸肉饼':{price:26, source:'果布供应丝瓜｜肉饼由村内后厨现调现蒸｜10:45 备料，11:15 出品。'},
+  '蒸笼菜肉包':{price:12, source:'共管菜地供应时令叶菜｜包点现包现蒸｜适合早餐与下午点心时段。'},
+  '鲜虾肠粉':{price:18, source:'长洲渔户 Devon 提供鲜虾｜点心档口现蒸｜配轻酱汁。'},
+  '桂花荔枝冻':{price:14, source:'荔枝园导览活动合作果园提供荔枝｜点心后厨冷却切件｜适合时令甜品。'},
+  '凉拌时蔬':{price:15, source:'当日采收时蔬现拌｜适合作为开胃小菜与配餐。'}
+};
+let cart = {};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const screen=document.getElementById(id); if(screen) screen.classList.add('active');current=id;document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));const nav=document.getElementById('nav-'+id); if(nav) nav.classList.add('on');closeDrawer(); window.scrollTo({top:0,behavior:'smooth'});}
+function detail(title,text,cta,fn){document.getElementById('dtitle').textContent=title;document.getElementById('dtext').textContent=text;const btn=document.getElementById('dcta');btn.textContent=cta||'确定';btn.onclick=function(){ closeDrawer(); if(fn){eval(fn);} };document.getElementById('drawerbg').classList.add('show');document.getElementById('drawer').classList.add('show');}
+function closeDrawer(){document.getElementById('drawerbg').classList.remove('show');document.getElementById('drawer').classList.remove('show');}
+function toastMsg(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
+function goOrder(){show('order');toastMsg('已进入订餐页面');}
+function goBoat(){show('boat');toastMsg('已进入调度页面');}
+function goCommunity(){show('community');toastMsg('已进入村民聊天室');}
+function goFarmers(){show('farmers');toastMsg('已进入农渔户摊位');}
+function openEnterprise(){detail('企业服务','支持团队午餐、会展工作餐、团建套餐、霸王花伴手礼、低空运输试点与晚间共食预约。适合琶洲办公与会展人群。','提交需求',"toastMsg('企业需求入口已开启');show('mine')");}
+function book(name){if(!menuData[name]) return;cart[name]=(cart[name]||0)+1;lastAction='已加入购物车：'+name+'。可选择到店、码头自提、琶洲配送或低空运输试点。';const cs=document.getElementById('cartState'); if(cs) cs.textContent=lastAction;renderCart();toastMsg(name+' 已加入购物车');}
+function join(name){lastAction='已报名：'+name+'。请留意活动开始时间与集合地点。';const cs=document.getElementById('cartState'); if(cs) cs.textContent=lastAction;detail('报名成功',name+' 已报名成功。系统会在活动开始前推送集合地点、注意事项和返程建议。','查看我的报名',"show('mine');toastMsg('报名成功')");}
+function traceFood(name){const d=menuData[name];detail(name+' · 食材溯源',d?d.source:'该菜品已接入田块、农户、采收时间和配送路径溯源。','找农户买菜','goFarmers()');}
+function farmerShop(name){detail(name+' · 线上菜摊','可查看今日上架、余量、单价与是否支持随餐加购。这里是为农户和对岸渔户提供的线上卖菜/卖鲜接口，后续可接入真实库存与支付。','随餐加购',"toastMsg('已加入 '+name+' 的菜篮')");}
+function sendChat(){const input=document.getElementById('chatInput'); const text=input.value.trim(); if(!text){toastMsg('请输入文字');return;}const box=document.getElementById('chatbox'); const b=document.createElement('div'); b.className='bubble me'; b.textContent=text; box.appendChild(b); input.value=''; box.scrollTop=box.scrollHeight; toastMsg('已发送到聊天室');}
+function previewImage(event){const file=event.target.files[0]; if(!file)return;const reader=new FileReader(); reader.onload=function(e){pendingImage=e.target.result; const img=document.getElementById('preview'); img.src=pendingImage; img.style.display='block';}; reader.readAsDataURL(file);}
+function publishPost(){const txt=document.getElementById('postText').value.trim(); if(!txt && !pendingImage){toastMsg('请输入文字或上传图片');return;}const feed=document.getElementById('feed'); const post=document.createElement('div'); post.className='post';let inner='<b>我发布的生态朋友圈</b><p>'+(txt||'上传了一张田间生态照片。')+'</p>';if(pendingImage) inner+='<img src="'+pendingImage+'" alt="生态朋友圈图片">';post.innerHTML=inner; feed.prepend(post);const mps=document.getElementById('myPostState'); if(mps) mps.textContent='已发布：'+(txt||'一张生态图片');document.getElementById('postText').value=''; document.getElementById('postImage').value=''; document.getElementById('preview').style.display='none'; pendingImage='';toastMsg('已发布到生态朋友圈');}
+function setHero(i){const track=document.getElementById('heroTrack'); if(!track) return;const slides=track.children.length; heroIndex=(i+slides)%slides;track.style.transform='translateX('+(-heroIndex*100)+'%)';document.querySelectorAll('.hero-dots button').forEach((d,idx)=>d.classList.toggle('on',idx===heroIndex));}
+function moveHero(step){setHero(heroIndex+step);restartHeroAuto();}
+function autoHero(){heroTimer=setInterval(()=>setHero(heroIndex+1),5000);}
+function restartHeroAuto(){if(heroTimer) clearInterval(heroTimer); autoHero();}
+function toggleCart(show){const bg=document.getElementById('cartbg'); const panel=document.getElementById('cartpanel');const shouldShow=(show===undefined)?!panel.classList.contains('show'):show;bg.classList.toggle('show',shouldShow);panel.classList.toggle('show',shouldShow);}
+function changeQty(name,delta){if(!cart[name]) return;cart[name]+=delta;if(cart[name]<=0) delete cart[name];renderCart();}
+function clearCart(){cart={};renderCart();toastMsg('购物车已清空');}
+function calcCart(){let count=0, subtotal=0;Object.entries(cart).forEach(([name,qty])=>{count+=qty; subtotal+=(menuData[name]?.price||0)*qty;});const coupon=document.getElementById('couponType')?document.getElementById('couponType').value:'none';let discount=0;let note='深券获取方式：①自己采摘，可省掉一部分人工；②参与村内厨房烹饪，可只付食材钱。共厨模式为暂估金额，最终按实际情况结算。';if(coupon==='pick'){discount=subtotal>0?Math.min(8,subtotal):0;note='已使用“自采深券”：参与采摘后，系统减免部分人工费，当前固定抵扣 ￥8。';}if(coupon==='kitchen'){const ingredientOnly=Math.round(subtotal*0.65);discount=Math.max(0,subtotal-ingredientOnly);note='已使用“共厨深券”：你参与村内厨房烹饪，本单暂按“只付食材钱”估算，最终按实际情况结算。';}return {count,subtotal,discount,total:Math.max(0,subtotal-discount),note};}
+function renderCart(){const list=document.getElementById('cartItems');const state=calcCart();if(list){if(state.count===0){list.innerHTML='<div class="cart-empty">购物车还是空的。可以在“订餐”里把时令菜、点心与甜品加入这里，系统会自动计算价格。</div>';}else{let inner='';Object.entries(cart).forEach(([name,qty])=>{const price=menuData[name]?.price||0;inner+=`<div class="cartitem"><div><div class="name">${name}</div><div class="meta">￥${price} × ${qty} = ￥${price*qty}</div></div><div class="qtybox"><button onclick="changeQty('${name}',-1)">-</button><span class="qtynum">${qty}</span><button onclick="changeQty('${name}',1)">+</button></div></div>`;});list.innerHTML=inner;}}const mini=document.getElementById('cartMiniText'); if(mini) mini.textContent=state.count+' 件商品 · 小计 ￥'+state.subtotal;const ss=document.getElementById('sumSubtotal'); if(ss) ss.textContent='￥'+state.subtotal;const sd=document.getElementById('sumDiscount'); if(sd) sd.textContent='-￥'+state.discount;const st=document.getElementById('sumTotal'); if(st) st.textContent='￥'+state.total;const sn=document.getElementById('settleNote'); if(sn) sn.textContent=state.note;}
+function checkout(){const s=calcCart();if(s.count===0){toastMsg('购物车为空');return;}const coupon=document.getElementById('couponType').value;const couponText=coupon==='pick'?'自采深券':coupon==='kitchen'?'共厨深券':'未使用深券';detail('结账确认','共 '+s.count+' 件商品；商品小计 ￥'+s.subtotal+'；深券抵扣 ￥'+s.discount+'；应付合计 ￥'+s.total+'。当前结算方式：'+couponText+'。','确认下单',"toastMsg('已提交结账'); show('mine'); toggleCart(false)");}
+document.addEventListener('DOMContentLoaded',function(){setHero(0);autoHero();renderCart();});
+</script>
+
+</body>
+</html>
